@@ -55,7 +55,7 @@ export const SERVICES: { id: number, title: string, description: string, images:
     title: "Servicio de Mandrinado",
     slug: "servicio-de-mandrinado",
     description: "Mecanizado y recuperación de agujeros interiores de alta precisión.",
-    images: ["/services/3/image6.jpeg", "/services/3/image7.jpeg"]
+    images: ["/services/3/image6.jpeg"]
   },
   {
     id: 4,
@@ -83,7 +83,7 @@ export const SERVICES: { id: number, title: string, description: string, images:
     title: "Fabricación Metalmecánica",
     slug: "fabricacion-metalmecanica",
     description: "Diseño y fabricación de repuestos industriales de acuerdo al plano, cumpliendo con los requerimientos especificos de cada proyecto.",
-    images: ["/services/7/image15.jpeg", "/services/7/image16.jpeg", "/services/7/image17.jpeg", "/services/7/image18.jpeg"]
+    images: ["/services/7/image15.jpeg", "/services/7/image18.jpeg"]
   },
   {
     id: 8,
