@@ -1,46 +1,67 @@
-import { About } from "@/components/organisms/About";
-import { PageHeader } from "@/components/organisms/PageHeader";
-import { ABOUT_DATA } from "@/constants";
-import { Button, buttonVariants } from "@/components/ui/button";
-import Link from "next/link";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
-import { Text } from "@/components/ui/text";
-import Container from "@/components/ui/container";
-
 import type { Metadata } from "next";
+import Image from "next/image";
+import { Customers } from "@/components/Customers";
+import { QuoteBand } from "@/components/QuoteBand";
+import { ABOUT_DATA, YEARS_OF_EXPERIENCE } from "@/constants";
 
 export const metadata: Metadata = {
   title: "Nosotros",
-  description: "Conoce nuestra historia, misión y los valores que nos impulsan a ser líderes en soluciones metalmecánicas con calidad y precisión.",
+  description:
+    "Conoce nuestra misión y los valores que nos impulsan a ofrecer soluciones metalmecánicas con calidad y precisión.",
   openGraph: {
     title: "Sobre Nosotros | FRECMEC S.A.C",
-    description: "Conoce nuestra historia, misión y los valores que nos impulsan a ser líderes en soluciones metalmecánicas con calidad y precisión.",
+    description:
+      "Conoce nuestra misión y los valores que nos impulsan a ofrecer soluciones metalmecánicas con calidad y precisión.",
   },
 };
 
 export default function NosotrosPage() {
   return (
     <>
-      <PageHeader
-        title={ABOUT_DATA.title}
-        description="Conoce nuestra historia, misión y los valores que nos impulsan a ser líderes en soluciones metalmecánicas."
-      />
-      <About />
-
-      {/* CTA Banner */}
-      <section className="py-20 bg-muted">
-        <Container className="text-center">
-          <Text variant="h3">¿Quieres trabajar con los mejores?</Text>
-          <Text variant="p" className="mb-8">
-            Nuestro equipo está listo para ofrecerte soluciones mecánicas de la más alta precisión.
-          </Text>
-          <Button render={<Link href="/contacto" />}>
-            Contáctanos Ahora
-            <HugeiconsIcon icon={ArrowRight02Icon} />
-          </Button>
-        </Container>
+      <section className="us-opening">
+        <div className="us-photo">
+          <Image
+            src="/services/5/image10.jpeg"
+            alt="Eje largo girando en un torno verde, sujeto por una luneta"
+            fill
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
+          />
+        </div>
+        <div className="wrap">
+          <h1>Un taller para que tu máquina siga trabajando</h1>
+          <div className="us-intro">
+            <p className="years">{YEARS_OF_EXPERIENCE} años de experiencia</p>
+            <p>{ABOUT_DATA.description}</p>
+          </div>
+        </div>
       </section>
+
+      <section className="section">
+        <dl className="wrap purpose">
+          <div><dt>Misión</dt><dd>{ABOUT_DATA.mission}</dd></div>
+          <div><dt>Visión</dt><dd>{ABOUT_DATA.vision}</dd></div>
+          <div><dt>Objetivo</dt><dd>{ABOUT_DATA.aim}</dd></div>
+        </dl>
+      </section>
+
+      <section className="values">
+        <div className="wrap">
+          <h2>Cómo trabajamos</h2>
+          <ul>
+            {ABOUT_DATA.values.map((v) => (
+              <li key={v.title}>
+                <h3>{v.title}</h3>
+                <p>{v.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Customers />
+      <QuoteBand />
     </>
   );
 }

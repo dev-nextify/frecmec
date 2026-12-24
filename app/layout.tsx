@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { Outfit, Space_Grotesk } from "next/font/google";
+import { Saira } from "next/font/google";
 import "./globals.css";
 import { BUSINESS_NAME, ABBREVIATION_NAME, ADRESS, PHONE, EMAIL, LOGO_URL } from "../constants";
-import { cn } from "@/lib/utils";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
-const spaceGroteskHeading = Space_Grotesk({subsets:['latin'],variable:'--font-heading'});
-
-const outfit = Outfit({
-  variable: "--font-sans",
+// Una sola familia: el eje de ancho (wdth) separa titulares de texto.
+const saira = Saira({
   subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-saira",
 });
 
 export const metadata: Metadata = {
@@ -69,9 +71,6 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest", // Next.js automatically outputs manifest.webmanifest for app/manifest.ts
 };
 
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { MainLayout } from "@/components/layouts/MainLayout";
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -80,9 +79,10 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={cn("h-full", "antialiased", outfit.variable, spaceGroteskHeading.variable)}
+      className={saira.variable}
     >
-      <body className="min-h-full flex flex-col">
+      <body>
+        <a href="#contenido" className="skip-link">Ir al contenido</a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -107,18 +107,20 @@ export default function RootLayout({
                 "latitude": -12.025345, // Approximation, adjust if exact coordinates are needed
                 "longitude": -76.885061 // Approximation
               },
-              "openingHoursSpecification": {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday"
-                ],
-                "opens": "08:00",
-                "closes": "18:00"
-              },
+              "openingHoursSpecification": [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                  "opens": "08:00",
+                  "closes": "18:00"
+                },
+                {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": "Saturday",
+                  "opens": "08:00",
+                  "closes": "13:00"
+                }
+              ],
               "sameAs": [] // Populate with social links if any
             })
           }}
@@ -138,9 +140,10 @@ export default function RootLayout({
             `,
           }}
         />
-        <TooltipProvider>
-          <MainLayout>{children}</MainLayout>
-        </TooltipProvider>
+        <Header />
+        <main id="contenido">{children}</main>
+        <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );
