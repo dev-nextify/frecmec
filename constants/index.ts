@@ -5,6 +5,8 @@ export const ABBREVIATION_NAME = "FRECMEC S.A.C";
 export const EMAIL = "frecmecsac@gmail.com";
 export const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/5sULmiafL6TfjGQJ8";
 export const LOGO_URL = "";
+/** Para usar otro brochure, reemplaza este archivo en /public. */
+export const BROCHURE_URL = "/brochure-frecmec.pdf";
 
 export const SCHEDULE = [
   { days: "Lunes a viernes", hours: "8:00 a. m. a 6:00 p. m." },

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ABBREVIATION_NAME, NAV_LINKS, SERVICES } from "@/constants";
+import { ABBREVIATION_NAME, BROCHURE_URL, NAV_LINKS, SERVICES } from "@/constants";
 
 export function Header() {
   const pathname = usePathname();
@@ -87,6 +87,7 @@ export function Header() {
               {l.label}
             </Link>
           ))}
+          <a href={BROCHURE_URL} className="nav-link" target="_blank" rel="noopener">Brochure</a>
           <Link href="/contacto" className="btn btn-green">Cotizar pieza</Link>
         </nav>
 
@@ -107,6 +108,7 @@ export function Header() {
               {l.label}
             </Link>
           ))}
+          <a href={BROCHURE_URL} onClick={closeMobile} target="_blank" rel="noopener">Brochure</a>
         </nav>
         <ul>
           {SERVICES.map((s) => (

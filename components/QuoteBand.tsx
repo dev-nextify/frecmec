@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WhatsAppIcon } from "./WhatsAppButton";
+import { BROCHURE_URL } from "@/constants";
 import { whatsappUrl } from "@/lib/contact";
 
 export function QuoteBand() {
@@ -20,6 +21,7 @@ export function QuoteBand() {
               Escribir por WhatsApp
             </a>
             <Link href="/contacto" className="link">Llenar el formulario</Link>
+            <a href={BROCHURE_URL} className="link" target="_blank" rel="noopener">Ver brochure en PDF</a>
           </div>
         </div>
       </div>

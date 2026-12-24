@@ -1,0 +1,47 @@
+/* Hojas A4 horizontales; en pantalla se ven igual que impresas. */
+.brochure { display: grid; justify-content: center; gap: 8mm; padding-block: 8mm; overflow-x: auto; font-size: 11.5pt; line-height: 1.45; }
+.sheet { position: relative; width: 297mm; height: 210mm; padding: 15mm; overflow: hidden; break-after: page; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.sheet:last-child { break-after: auto; }
+.sheet-blue { background: var(--azul); color: #fff; }
+.sheet-steel { background: var(--acero); }
+.sheet-white { background: #fff; }
+.sheet-green { background: var(--esmalte); color: var(--noche); }
+.sheet h1, .sheet h2 { font-stretch: 50%; letter-spacing: 0; word-spacing: .06em; }
+.sheet h2 { font-size: 40pt; line-height: .95; color: var(--azul); }
+.sheet-blue h2 { color: inherit; }
+.sheet h3 { font-size: 14pt; font-stretch: 78%; font-weight: 700; }
+.sheet img { object-fit: cover; }
+
+.b-cover .b-logo { width: 46mm; height: auto; object-fit: contain; }
+.b-cover h1 { font-size: 98pt; line-height: .93; margin-top: 5mm; }
+.b-cover-photo { position: absolute; left: 0; right: 0; bottom: 0; height: 82mm; }
+.b-cover-photo img { object-position: 50% 32%; }
+
+.b-about { display: grid; grid-template-columns: 1fr 118mm; gap: 14mm; padding-block: 0; padding-right: 0; }
+.b-about > div:first-child { align-self: center; }
+.b-about h3 { margin-top: 5mm; color: var(--azul); }
+.b-years { font-size: 18pt; font-weight: 700; font-stretch: 78%; color: var(--torno); margin-block: 5mm 2mm; }
+.b-about-photo { position: relative; }
+.b-about-photo img { object-position: 30% 50%; }
+
+.b-shaft { display: flex; align-items: center; height: 108mm; margin: 5mm -15mm 7mm; }
+.b-shaft > div { position: relative; flex: 1; overflow: hidden; background: var(--noche); }
+.b-services { display: flex; gap: 6mm; margin-inline: -4mm; }
+.b-services > div { flex: 1; font-size: 10.5pt; line-height: 1.38; }
+.b-services h3 { font-size: 13pt; line-height: 1.1; color: var(--azul); margin-bottom: 1.5mm; }
+
+.b-pieces { margin-block: 7mm 12mm; font-size: 62pt; line-height: 1; font-weight: 700; font-stretch: 50%; color: var(--azul); }
+.b-pieces span { display: inline-block; margin-right: .3em; }
+.b-pieces span:nth-child(3n + 2) { font-weight: 300; }
+.b-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 14mm; font-size: 13pt; }
+.b-columns h3 { font-size: 17pt; margin-bottom: 2mm; }
+
+.b-contact { display: flex; flex-direction: column; justify-content: space-between; }
+.b-contact h2 { font-size: 142pt; line-height: .9; }
+.b-phone { font-size: 24pt; font-weight: 700; font-stretch: 78%; color: var(--esmalte); margin-bottom: 2mm; }
+
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  .header, .footer, .wa-float, .skip-link { display: none !important; }
+  .brochure { display: block; padding: 0; overflow: visible; }
+}

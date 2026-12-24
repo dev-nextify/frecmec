@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { BROCHURE_URL } from "@/constants";
 
 const START = 0.86;
 const END = -0.18;
@@ -139,7 +140,10 @@ export function LatheHero() {
         <Words />
         <Words finished />
         <canvas ref={canvas} aria-hidden="true" />
-        <Link href="/contacto" className="btn btn-green lathe-cta">Cotizar pieza</Link>
+        <div className="lathe-cta">
+          <Link href="/contacto" className="btn btn-green">Cotizar pieza</Link>
+          <a href={BROCHURE_URL} className="btn btn-white" target="_blank" rel="noopener">Ver brochure</a>
+        </div>
       </div>
     </section>
   );

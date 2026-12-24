@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ABBREVIATION_NAME, ADRESS, EMAIL, GOOGLE_MAPS_URL, NAV_LINKS, SERVICES } from "@/constants";
+import { ABBREVIATION_NAME, ADRESS, BROCHURE_URL, EMAIL, GOOGLE_MAPS_URL, NAV_LINKS, SERVICES } from "@/constants";
 import { PHONE_DISPLAY, PHONE_INTL } from "@/lib/contact";
 
 export function Footer() {
@@ -25,6 +25,7 @@ export function Footer() {
           {NAV_LINKS.map((l) => (
             <Link key={l.href} href={l.href}>{l.label}</Link>
           ))}
+          <a href={BROCHURE_URL} target="_blank" rel="noopener">Brochure (PDF)</a>
         </nav>
       </div>
       <div className="wrap footer-legal">
